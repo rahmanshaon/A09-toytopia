@@ -37,7 +37,6 @@ const Register = () => {
     // --- Create User with Firebase ---
     createUser(email, password)
       .then((result) => {
-        // console.log("Firebase user creation result:", result);
         // Update profile with name and photoURL
         updateUserProfile(name, photoURL)
           .then(() => {
@@ -127,7 +126,7 @@ const Register = () => {
                 className="absolute right-[20px] top-[36px] cursor-pointer z-50"
                 onClick={() => setShowPassword(!showPassword)}
               >
-                {showPassword ? <FaEyeSlash /> : <FaEye />}
+                {showPassword ? <FaEye /> : <FaEyeSlash />}
               </span>
             </div>
             <div className="form-control mt-6">

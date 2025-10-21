@@ -1,17 +1,34 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import useAuth from "../hooks/useAuth";
 import { toast } from "react-toastify";
+import { useLocation } from "react-router";
 
 const ForgetPassword = () => {
   const { resetPassword } = useAuth();
 
+  const location = useLocation();
+
+  const [email, setEmail] = useState("");
+
+  useEffect(() => {
+    if (location.state?.email) {
+      setEmail(location.state.email);
+    }
+  }, [location.state]);
+
   const handleResetPassword = (event) => {
     event.preventDefault();
-    const email = event.target.email.value;
+    if (!email) {
+      return toast.error("Please enter your email address.");
+    }
     resetPassword(email)
       .then(() => {
-        toast.success("Password reset email sent! Please check your inbox.");
-        window.location.href = "https://mail.google.com/";
+        toast.success(
+          "Password reset email sent! Redirecting to your inbox..."
+        );
+        setTimeout(() => {
+          window.location.href = "https://mail.google.com/";
+        }, 3000);
       })
       .catch((error) => {
         toast.error(error.message);
@@ -31,6 +48,8 @@ const ForgetPassword = () => {
                 <span className="label-text">Email</span>
               </label>
               <input
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 type="email"
                 name="email"
                 placeholder="email"

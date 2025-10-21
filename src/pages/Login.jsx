@@ -6,21 +6,18 @@ import { toast } from "react-toastify";
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
+  const [email, setEmail] = useState("");
   const { signIn, googleSignIn } = useAuth();
 
   const navigate = useNavigate();
   const location = useLocation();
-
   const from = location.state?.from?.pathname || "/";
-  //   console.log("User will be redirected to:", from);
 
   const handleLogin = (event) => {
     event.preventDefault();
     const form = event.target;
-    const email = form.email.value;
+    // const email = form.email.value;
     const password = form.password.value;
-
-    // console.log("Attempting to log in with:", { email, password });
 
     signIn(email, password)
       .then((result) => {
@@ -60,6 +57,8 @@ const Login = () => {
                 <span className="label-text">Email</span>
               </label>
               <input
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 type="email"
                 name="email"
                 placeholder="email"
@@ -82,14 +81,14 @@ const Login = () => {
                 className="absolute right-[20px] top-[36px] cursor-pointer z-50"
                 onClick={() => setShowPassword(!showPassword)}
               >
-                {showPassword ? <FaEyeSlash /> : <FaEye />}
+                {showPassword ? <FaEye /> : <FaEyeSlash />}
               </span>
             </div>
 
             <label className="label">
               <Link
                 to="/forget-password"
-                state={{ email: document.forms[0]?.email.value }}
+                state={{ email: email }}
                 className="label-text-alt link link-hover"
               >
                 Forgot password?

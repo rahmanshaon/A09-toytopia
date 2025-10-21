@@ -6,7 +6,7 @@ import useAuth from "../hooks/useAuth";
 import { toast } from "react-toastify";
 
 const Navbar = () => {
-  const { user, logOut } = useAuth();
+  const { user, logOut, loading } = useAuth();
 
   const handleLogOut = () => {
     logOut()
@@ -50,7 +50,9 @@ const Navbar = () => {
 
         {/* Right Side: User Login/Logout State */}
         <div className="navbar-end">
-          {user ? (
+          {loading ? (
+            <span className="loading loading-spinner loading-sm"></span>
+          ) : user ? (
             // User info and a logout button
             <div className="dropdown dropdown-end">
               <label tabIndex={0} className="btn btn-ghost btn-circle avatar">

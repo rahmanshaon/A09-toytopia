@@ -8,6 +8,7 @@ import PrivateRoute from "./PrivateRoute";
 import ToyDetails from "../pages/ToyDetails";
 import LoadingSpinner from "../components/LoadingSpinner";
 import MyProfile from "../pages/MyProfile";
+import PublicRoute from "./PublicRoute";
 
 const router = createBrowserRouter([
   {
@@ -21,11 +22,19 @@ const router = createBrowserRouter([
       },
       {
         path: "/login",
-        element: <Login />,
+        element: (
+          <PublicRoute>
+            <Login />
+          </PublicRoute>
+        ),
       },
       {
         path: "/register",
-        element: <Register />,
+        element: (
+          <PublicRoute>
+            <Register />
+          </PublicRoute>
+        ),
       },
       {
         path: "/toy/:id",

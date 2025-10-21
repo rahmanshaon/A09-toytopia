@@ -7,6 +7,7 @@ import Register from "../pages/Register";
 import PrivateRoute from "./PrivateRoute";
 import ToyDetails from "../pages/ToyDetails";
 import LoadingSpinner from "../components/LoadingSpinner";
+import MyProfile from "../pages/MyProfile";
 
 const router = createBrowserRouter([
   {
@@ -35,6 +36,14 @@ const router = createBrowserRouter([
         ),
         // loader: () => fetch("/toysData.json"),
         // hydrateFallbackElement: <LoadingSpinner />,
+      },
+      {
+        path: "/my-profile",
+        element: (
+          <PrivateRoute>
+            <MyProfile />
+          </PrivateRoute>
+        ),
       },
     ],
   },

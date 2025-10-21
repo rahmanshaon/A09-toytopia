@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { Link } from "react-router";
 import useAuth from "../hooks/useAuth";
+import { toast } from "react-toastify";
 
 const Register = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -19,31 +20,31 @@ const Register = () => {
 
     // --- Password Validation ---
     if (password.length < 6) {
-      console.error("Password is less than 6 characters");
+      toast.error("Password is less than 6 characters");
       return;
     } else if (!/[A-Z]/.test(password)) {
-      console.error("Password doesn't have an uppercase letter");
+      toast.error("Password doesn't have an uppercase letter");
       return;
     } else if (!/[a-z]/.test(password)) {
-      console.error("Password doesn't have a lowercase letter");
+      toast.error("Password doesn't have a lowercase letter");
       return;
     }
 
     // --- Create User with Firebase ---
     createUser(email, password)
       .then((result) => {
-        console.log("Firebase user creation result:", result);
+        // console.log("Firebase user creation result:", result);
         // Update profile with name and photoURL
         updateUserProfile(name, photoURL)
           .then(() => {
-            console.log("Profile updated successfully!");
+            toast.success("Registration Successful!");
           })
           .catch((error) => {
-            console.error("Profile update error:", error);
+            toast.error(error.message);
           });
       })
       .catch((error) => {
-        console.error("User creation error:", error);
+        toast.error(error.message);
       });
   };
 

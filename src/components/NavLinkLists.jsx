@@ -45,6 +45,15 @@ const NavLinkLists = ({ variant = "gradient" }) => {
           Register
         </NavLink>
       </li>
+
+      <li className="font-medium">
+        <NavLink
+          to="/my-profile"
+          style={({ isActive }) => (isActive ? activeLinkStyle : undefined)}
+        >
+          My Profile
+        </NavLink>
+      </li>
     </>
   );
 };

@@ -3,6 +3,7 @@ import { HiMenuAlt1 } from "react-icons/hi";
 import NavLinkLists from "./NavLinkLists";
 import { Link } from "react-router";
 import useAuth from "../hooks/useAuth";
+import { toast } from "react-toastify";
 
 const Navbar = () => {
   const { user, logOut } = useAuth();
@@ -10,9 +11,9 @@ const Navbar = () => {
   const handleLogOut = () => {
     logOut()
       .then(() => {
-        console.log("User logged out successfully");
+        toast.success("Logged out successfully!");
       })
-      .catch((error) => console.error(error));
+      .catch((error) => toast.error(error));
   };
 
   return (

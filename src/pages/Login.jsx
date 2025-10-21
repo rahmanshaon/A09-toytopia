@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { Link, useLocation, useNavigate } from "react-router";
 import useAuth from "../hooks/useAuth";
+import { toast } from "react-toastify";
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -11,7 +12,7 @@ const Login = () => {
   const location = useLocation();
 
   const from = location.state?.from?.pathname || "/";
-  console.log("User will be redirected to:", from);
+//   console.log("User will be redirected to:", from);
 
   const handleLogin = (event) => {
     event.preventDefault();
@@ -19,15 +20,15 @@ const Login = () => {
     const email = form.email.value;
     const password = form.password.value;
 
-    console.log("Attempting to log in with:", { email, password });
+    // console.log("Attempting to log in with:", { email, password });
 
     signIn(email, password)
       .then((result) => {
-        console.log("Login successful!", result.user);
+        toast.success("Login Successful!");
         navigate(from, { replace: true });
       })
       .catch((error) => {
-        console.error("Login error:", error.message);
+        toast.error(error.message);
       });
   };
 

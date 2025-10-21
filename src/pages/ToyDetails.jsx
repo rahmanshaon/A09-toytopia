@@ -1,12 +1,27 @@
 import React from "react";
 import { useLoaderData, useParams } from "react-router";
+import useToys from "../hooks/useToys";
+import LoadingSpinner from "../components/LoadingSpinner";
 
 const ToyDetails = () => {
-  const allToys = useLoaderData();
   const { id } = useParams();
+  const { toys, loading, error } = useToys();
 
-  const toy = allToys.find((t) => t.toyId == id);
-  console.log(`ToyDetails: Found toy for id ${id}:`, toy);
+  if (loading) {
+    return <LoadingSpinner />;
+  }
+
+  if (error) {
+    return (
+      <div className="flex justify-center items-center h-[60vh]">
+        <p className="text-lg text-red-500">
+          Failed to load toy details: {error.message}
+        </p>
+      </div>
+    );
+  }
+
+  const toy = toys.find((t) => String(t.toyId) === String(id));
 
   const {
     pictureURL,
@@ -18,6 +33,7 @@ const ToyDetails = () => {
     availableQuantity,
     description,
   } = toy;
+
   return (
     <div className="p-6">
       <div className="card lg:card-side bg-base-100 shadow-xl">

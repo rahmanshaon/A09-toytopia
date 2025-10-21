@@ -1,7 +1,7 @@
 import { createBrowserRouter } from "react-router";
 import MainLayout from "../layouts/MainLayout";
 import ErrorPage from "../pages/ErrorPage";
-import Home from "../pages/Home";
+import Home from "../pages/Home/Home";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
 import PrivateRoute from "./PrivateRoute";
@@ -33,8 +33,8 @@ const router = createBrowserRouter([
             <ToyDetails />
           </PrivateRoute>
         ),
-        loader: () => fetch("/toysData.json"),
-        hydrateFallbackElement: <LoadingSpinner />,
+        // loader: () => fetch("/toysData.json"),
+        // hydrateFallbackElement: <LoadingSpinner />,
       },
     ],
   },

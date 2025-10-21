@@ -1,18 +1,18 @@
 import React, { useState } from "react";
-import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { FaEye, FaEyeSlash, FaGoogle } from "react-icons/fa";
 import { Link, useLocation, useNavigate } from "react-router";
 import useAuth from "../hooks/useAuth";
 import { toast } from "react-toastify";
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
-  const { signIn } = useAuth();
+  const { signIn, googleSignIn } = useAuth();
 
   const navigate = useNavigate();
   const location = useLocation();
 
   const from = location.state?.from?.pathname || "/";
-//   console.log("User will be redirected to:", from);
+  //   console.log("User will be redirected to:", from);
 
   const handleLogin = (event) => {
     event.preventDefault();
@@ -29,6 +29,19 @@ const Login = () => {
       })
       .catch((error) => {
         toast.error(error.message);
+      });
+  };
+
+  const handleGoogleSignIn = () => {
+    googleSignIn()
+      .then((result) => {
+        console.log("Google Sign-In successful!", result.user);
+        toast.success(`Welcome, ${result.user.displayName}!`);
+        navigate(from, { replace: true });
+      })
+      .catch((error) => {
+        console.error("Google Sign-In Error:", error.code);
+        toast.error("Could not sign in with Google. Please try again.");
       });
   };
 
@@ -79,11 +92,21 @@ const Login = () => {
             </div>
             <p className="text-center mt-4">
               New to ToyTopia?{" "}
-              <Link to="/register" className="link link-primary">
+              <Link to="/register" state={location.state} className="link link-primary">
                 Create an account
               </Link>
             </p>
           </form>
+
+          <div className="divider px-8">OR</div>
+          <div className="px-8 pb-8">
+            <button
+              onClick={handleGoogleSignIn}
+              className="btn btn-outline btn-primary w-full"
+            >
+              <FaGoogle /> Sign in with Google
+            </button>
+          </div>
         </div>
       </div>
     </div>

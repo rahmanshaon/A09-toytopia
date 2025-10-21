@@ -1,12 +1,16 @@
 import React, { useState } from "react";
-import { FaEye, FaEyeSlash } from "react-icons/fa";
-import { Link } from "react-router";
+import { FaEye, FaEyeSlash, FaGoogle } from "react-icons/fa";
+import { Link, useLocation, useNavigate } from "react-router";
 import useAuth from "../hooks/useAuth";
 import { toast } from "react-toastify";
 
 const Register = () => {
   const [showPassword, setShowPassword] = useState(false);
-  const { createUser, updateUserProfile } = useAuth();
+  const { createUser, updateUserProfile, googleSignIn } = useAuth();
+
+  const navigate = useNavigate();
+  const location = useLocation();
+  const from = location.state?.from?.pathname || "/";
 
   const handleRegister = (event) => {
     event.preventDefault();
@@ -37,7 +41,8 @@ const Register = () => {
         // Update profile with name and photoURL
         updateUserProfile(name, photoURL)
           .then(() => {
-            toast.success("Registration Successful!");
+            toast.success("Account created successfully!");
+            navigate(from, { replace: true });
           })
           .catch((error) => {
             toast.error(error.message);
@@ -45,6 +50,19 @@ const Register = () => {
       })
       .catch((error) => {
         toast.error(error.message);
+      });
+  };
+
+  const handleGoogleSignIn = () => {
+    googleSignIn()
+      .then((result) => {
+        console.log("Google Sign-Up successful!", result.user);
+        toast.success(`Welcome, ${result.user.displayName}! Account created.`);
+        navigate(from, { replace: true });
+      })
+      .catch((error) => {
+        console.error("Google Sign-In Error:", error.code);
+        toast.error("Could not sign up with Google. Please try again.");
       });
   };
 
@@ -124,6 +142,16 @@ const Register = () => {
               </Link>
             </p>
           </form>
+
+          <div className="divider px-8">OR</div>
+          <div className="px-8 pb-8">
+            <button
+              onClick={handleGoogleSignIn}
+              className="btn btn-outline btn-primary w-full"
+            >
+              <FaGoogle /> Sign up with Google
+            </button>
+          </div>
         </div>
       </div>
     </div>

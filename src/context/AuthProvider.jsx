@@ -1,6 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { AuthContext } from "./AuthContext";
-import { getAuth, onAuthStateChanged } from "firebase/auth";
+import {
+  createUserWithEmailAndPassword,
+  getAuth,
+  onAuthStateChanged,
+  updateProfile,
+} from "firebase/auth";
 import app from "../firebase/firebase.config";
 
 // Initialize Firebase Authentication and get a reference to the service
@@ -10,6 +15,21 @@ const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
+  // Function to create a user
+  const createUser = (email, password) => {
+    setLoading(true);
+    return createUserWithEmailAndPassword(auth, email, password);
+  };
+
+  // Function to update a user's profile (name and photo)
+  const updateUserProfile = (name, photoURL) => {
+    return updateProfile(auth.currentUser, {
+      displayName: name,
+      photoURL: photoURL,
+    });
+  };
+
+  // Observer to watch auth state changes
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
@@ -17,6 +37,7 @@ const AuthProvider = ({ children }) => {
       setLoading(false);
     });
 
+    // Cleanup function
     return () => {
       return unsubscribe();
     };
@@ -25,6 +46,8 @@ const AuthProvider = ({ children }) => {
   const authInfo = {
     user,
     loading,
+    createUser,
+    updateUserProfile,
   };
 
   return <AuthContext value={authInfo}>{children}</AuthContext>;

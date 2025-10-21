@@ -5,7 +5,7 @@ import { Link } from "react-router";
 
 const Navbar = () => {
   return (
-     <div className="bg-base-100 shadow-sm sticky top-0 z-50">
+    <div className="bg-base-100 shadow-sm sticky top-0 z-50">
       <nav className="navbar container mx-auto px-4">
         {/* Left Side: Logo */}
         <div className="navbar-start">
@@ -25,9 +25,7 @@ const Navbar = () => {
           {/* Logo and Site Name */}
           <Link to="/" className="flex items-center gap-2 text-xl font-bold">
             {/* <img src={logo} alt="Logo" className="w-8 h-8" /> */}
-            <span className="bg-[linear-gradient(125deg,#632EE3_5.68%,#9F62F2_88.38%)] hover:bg-[linear-gradient(125deg,#9F62F2_5.68%,#632EE3_88.38%)] bg-clip-text text-transparent font-bold transition-all duration-500">
-              ToyTopia
-            </span>
+            <span className="text-gradient">ToyTopia</span>
           </Link>
         </div>
 
@@ -40,10 +38,7 @@ const Navbar = () => {
 
         {/* Right Side: Contribute Button */}
         <div className="navbar-end">
-          <Link
-            to="/login"
-            className="btn text-white bg-[linear-gradient(125deg,#632EE3_5.68%,#9F62F2_88.38%)] hover:bg-[linear-gradient(125deg,#9F62F2_5.68%,#632EE3_88.38%)] transition ease-in-out"
-          >
+          <Link to="/login" className="btn text-white btn-gradient">
             Login
           </Link>
         </div>

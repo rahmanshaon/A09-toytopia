@@ -1,13 +1,27 @@
 import React, { useState } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { Link } from "react-router";
+import useAuth from "../hooks/useAuth";
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
+  const { signIn } = useAuth();
 
   const handleLogin = (event) => {
     event.preventDefault();
-    console.log("Login form submitted");
+    const form = event.target;
+    const email = form.email.value;
+    const password = form.password.value;
+
+    console.log("Attempting to log in with:", { email, password });
+
+    signIn(email, password)
+      .then((result) => {
+        console.log("Login successful!", result.user);
+      })
+      .catch((error) => {
+        console.error("Login error:", error.message);
+      });
   };
 
   return (

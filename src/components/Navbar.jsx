@@ -2,8 +2,19 @@ import React from "react";
 import { HiMenuAlt1 } from "react-icons/hi";
 import NavLinkLists from "./NavLinkLists";
 import { Link } from "react-router";
+import useAuth from "../hooks/useAuth";
 
 const Navbar = () => {
+  const { user, logOut } = useAuth();
+
+  const handleLogOut = () => {
+    logOut()
+      .then(() => {
+        console.log("User logged out successfully");
+      })
+      .catch((error) => console.error(error));
+  };
+
   return (
     <div className="bg-base-100 shadow-sm sticky top-0 z-50">
       <nav className="navbar container mx-auto px-4">
@@ -36,11 +47,36 @@ const Navbar = () => {
           </ul>
         </div>
 
-        {/* Right Side: Contribute Button */}
+        {/* Right Side: User Login/Logout State */}
         <div className="navbar-end">
-          <Link to="/login" className="btn text-white btn-gradient">
-            Login
-          </Link>
+          {user ? (
+            // User info and a logout button
+            <div className="dropdown dropdown-end">
+              <label tabIndex={0} className="btn btn-ghost btn-circle avatar">
+                <div className="w-10 rounded-full" title={user.displayName}>
+                  <img src={user.photoURL} alt={user.displayName} />
+                </div>
+              </label>
+              <ul
+                tabIndex={0}
+                className="menu menu-sm dropdown-content mt-3 z-1 p-2 shadow bg-base-100 rounded-box w-52"
+              >
+                <li>
+                  <button
+                    onClick={handleLogOut}
+                    className="btn btn-gradient text-white"
+                  >
+                    Logout
+                  </button>
+                </li>
+              </ul>
+            </div>
+          ) : (
+            // Login button
+            <Link to="/login" className="btn btn-gradient text-white">
+              Login
+            </Link>
+          )}
         </div>
       </nav>
     </div>

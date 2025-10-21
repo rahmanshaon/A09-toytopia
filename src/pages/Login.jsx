@@ -1,11 +1,17 @@
 import React, { useState } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
-import { Link } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import useAuth from "../hooks/useAuth";
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
   const { signIn } = useAuth();
+
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const from = location.state?.from?.pathname || "/";
+  console.log("User will be redirected to:", from);
 
   const handleLogin = (event) => {
     event.preventDefault();
@@ -18,6 +24,7 @@ const Login = () => {
     signIn(email, password)
       .then((result) => {
         console.log("Login successful!", result.user);
+        navigate(from, { replace: true });
       })
       .catch((error) => {
         console.error("Login error:", error.message);

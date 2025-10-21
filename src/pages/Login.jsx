@@ -85,6 +85,17 @@ const Login = () => {
                 {showPassword ? <FaEyeSlash /> : <FaEye />}
               </span>
             </div>
+
+            <label className="label">
+              <Link
+                to="/forget-password"
+                state={{ email: document.forms[0]?.email.value }}
+                className="label-text-alt link link-hover"
+              >
+                Forgot password?
+              </Link>
+            </label>
+
             <div className="form-control mt-6">
               <button className="btn btn-gradient text-white w-full hover:scale-105 transition-transform duration-200">
                 Login
@@ -92,7 +103,11 @@ const Login = () => {
             </div>
             <p className="text-center mt-4">
               New to ToyTopia?{" "}
-              <Link to="/register" state={location.state} className="link link-primary">
+              <Link
+                to="/register"
+                state={location.state}
+                className="link link-primary"
+              >
                 Create an account
               </Link>
             </p>

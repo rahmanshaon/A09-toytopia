@@ -6,9 +6,8 @@ import Login from "../pages/Login";
 import Register from "../pages/Register";
 import PrivateRoute from "./PrivateRoute";
 import ToyDetails from "../pages/ToyDetails";
-import LoadingSpinner from "../components/LoadingSpinner";
 import MyProfile from "../pages/MyProfile";
-import PublicRoute from "./PublicRoute";
+import ForgetPassword from "../pages/ForgetPassword";
 
 const router = createBrowserRouter([
   {
@@ -22,19 +21,15 @@ const router = createBrowserRouter([
       },
       {
         path: "/login",
-        element: (
-          <PublicRoute>
-            <Login />
-          </PublicRoute>
-        ),
+        element: <Login />,
+      },
+      {
+        path: "/forget-password",
+        element: <ForgetPassword />,
       },
       {
         path: "/register",
-        element: (
-          <PublicRoute>
-            <Register />
-          </PublicRoute>
-        ),
+        element: <Register />,
       },
       {
         path: "/toy/:id",
@@ -43,8 +38,6 @@ const router = createBrowserRouter([
             <ToyDetails />
           </PrivateRoute>
         ),
-        // loader: () => fetch("/toysData.json"),
-        // hydrateFallbackElement: <LoadingSpinner />,
       },
       {
         path: "/my-profile",

@@ -8,7 +8,7 @@ import useTitle from "../hooks/useTitle";
 const Register = () => {
   useTitle("Register");
   const [showPassword, setShowPassword] = useState(false);
-  const { createUser, updateUserProfile, googleSignIn } = useAuth();
+  const { createUser, googleSignIn, setUser, setLoading } = useAuth();
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -24,41 +24,62 @@ const Register = () => {
 
     // --- Password Validation ---
     if (password.length < 6) {
-      toast.error("Password is less than 6 characters");
+      toast.error("Password must be at least 6 characters long");
       return;
     } else if (!/[A-Z]/.test(password)) {
-      toast.error("Password doesn't have an uppercase letter");
+      toast.error("Password must contain at least one uppercase letter");
       return;
     } else if (!/[a-z]/.test(password)) {
-      toast.error("Password doesn't have a lowercase letter");
+      toast.error("Password must contain at least one lowercase letter");
+      return;
+    } else if (!/[0-9]/.test(password)) {
+      toast.error("Password must contain at least one number");
+      return;
+    } else if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
+      toast.error("Password must include at least one special character");
       return;
     }
 
     // --- Create User with Firebase ---
+    setLoading(true);
     createUser(email, password, name, photoURL)
       .then((updatedUser) => {
-        toast.success(`Welcome, ${updatedUser.displayName}! Account created.`);
+        toast.success(
+          `Welcome, ${updatedUser.displayName}! Account created successfully`
+        );
         navigate(from, { replace: true });
       })
-      .catch((error) => {
-        toast.error(error.message);
+      .catch(() => {
+        toast.error(
+          "Failed to create account. Please check your details and try again."
+        );
+      })
+      .finally(() => {
+        setLoading(false);
       });
   };
 
   const handleGoogleSignIn = () => {
+    setLoading(true);
     googleSignIn()
       .then((result) => {
-        toast.success(`Welcome, ${result.user.displayName}! Account created.`);
+        setUser(result.user);
+        toast.success(
+          `Welcome, ${result.user.displayName}! Signed in successfully`
+        );
         navigate(from, { replace: true });
       })
-      .catch((error) => {
+      .catch(() => {
         toast.error("Could not sign up with Google. Please try again.");
+      })
+      .finally(() => {
+        setLoading(false);
       });
   };
 
   return (
     <div className="my-16 container mx-auto">
-      <h1 className="text-3xl text-center font-semibold my-5">
+      <h1 className="text-3xl md:text-4xl font-bold text-center text-gray-700 mb-10">
         Register your account
       </h1>
 

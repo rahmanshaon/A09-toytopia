@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from "react";
 import useAuth from "../hooks/useAuth";
 import { toast } from "react-toastify";
-import { useLocation } from "react-router";
+import { Link, useLocation } from "react-router";
 import useTitle from "../hooks/useTitle";
 
 const ForgetPassword = () => {
   useTitle("Reset Password");
 
-  const { resetPassword } = useAuth();
+  const { resetPassword, setLoading } = useAuth();
 
   const location = useLocation();
 
@@ -24,25 +24,30 @@ const ForgetPassword = () => {
     if (!email) {
       return toast.error("Please enter your email address.");
     }
+
+    setLoading(true);
     resetPassword(email)
       .then(() => {
         toast.success(
           "Password reset email sent! Redirecting to your inbox..."
         );
         setTimeout(() => {
-          window.location.href = "https://mail.google.com/";
+          window.open("https://mail.google.com/", "_blank");
         }, 3000);
       })
       .catch((error) => {
         toast.error(error.message);
+      })
+      .finally(() => {
+        setLoading(false);
       });
   };
 
   return (
     <div>
-      <h1 className="text-3xl text-center font-semibold my-5">
+      <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-700 my-10">
         Reset Your Password
-      </h1>
+      </h2>
       <div className="hero">
         <div className="card shrink-0 w-full max-w-sm shadow-lg bg-base-100">
           <form onSubmit={handleResetPassword} className="card-body">
@@ -65,6 +70,13 @@ const ForgetPassword = () => {
                 Send Reset Link
               </button>
             </div>
+
+            <p className="text-center mt-4">
+              Go Back to{" "}
+              <Link to="/login" className="link text-orange-500">
+                Login
+              </Link>
+            </p>
           </form>
         </div>
       </div>

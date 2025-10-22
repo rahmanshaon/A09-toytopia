@@ -23,7 +23,7 @@ const MyProfile = () => {
   };
   return (
     <div className="my-16 container mx-auto p-4 md:p-8">
-      <h1 className="text-3xl md:text-4xl  font-bold text-center text-gray-700 mb-10">
+      <h1 className="text-3xl md:text-4xl font-bold text-center text-gray-700 mb-10">
         My Profile
       </h1>
       <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
@@ -39,7 +39,7 @@ const MyProfile = () => {
                 src={
                   user?.photoURL
                     ? user.photoURL
-                    : "https://i.ibb.co.com/zWY7nWbW/user.png"
+                    : "https://i.ibb.co.com/wZQG7SwS/user.png"
                 }
                 alt="User Profile"
               />

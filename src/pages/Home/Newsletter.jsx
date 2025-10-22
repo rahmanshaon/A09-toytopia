@@ -15,12 +15,12 @@ const Newsletter = () => {
   };
 
   return (
-    <div className="hero bg-base-200 py-10">
+    <div className="hero py-20">
       <div className="hero-content text-center">
         <div className="w-full">
-          <h1 className="text-3xl md:text-4xl font-bold text-center text-gray-700">
+          <h3 className="text-3xl md:text-4xl font-bold text-center text-gray-700">
             Subscribe to Our Newsletter
-          </h1>
+          </h3>
           <p className="py-6 mb-5">
             Get the latest updates on new toys and special offers!
           </p>

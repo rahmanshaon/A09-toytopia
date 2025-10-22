@@ -9,7 +9,7 @@ const Login = () => {
   useTitle("Login");
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
-  const { signIn, googleSignIn } = useAuth();
+  const { signIn, googleSignIn, setUser, setLoading } = useAuth();
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -21,32 +21,42 @@ const Login = () => {
     // const email = form.email.value;
     const password = form.password.value;
 
+    setLoading(true);
     signIn(email, password)
       .then((result) => {
+        setUser(result.user);
         toast.success("Login Successful!");
         navigate(from, { replace: true });
       })
       .catch((error) => {
         toast.error(error.message);
+      })
+      .finally(() => {
+        setLoading(false);
       });
   };
 
   const handleGoogleSignIn = () => {
+    setLoading(true);
     googleSignIn()
       .then((result) => {
+        setUser(result.user);
         toast.success(`Welcome, ${result.user.displayName}!`);
         navigate(from, { replace: true });
       })
       .catch((error) => {
         toast.error("Could not sign in with Google. Please try again.");
+      })
+      .finally(() => {
+        setLoading(false);
       });
   };
 
   return (
     <div>
-      <h1 className="text-3xl text-center font-semibold my-5">
+      <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-700 mt-16 mb-10">
         Login your account
-      </h1>
+      </h2>
 
       <div className="hero my-16 container mx-auto">
         <div className="card shrink-0 w-full max-w-sm shadow-lg bg-base-100">
@@ -88,7 +98,7 @@ const Login = () => {
               <Link
                 to="/forget-password"
                 state={{ email: email }}
-                className="label-text-alt link link-hover"
+                className="label-text-alt link link-hover hover:text-orange-400"
               >
                 Forgot password?
               </Link>

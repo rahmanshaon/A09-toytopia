@@ -18,7 +18,7 @@ const Footer = () => {
       <div className="container mx-auto px-4 py-8">
         {/* Footer Details section */}
 
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-10 items-start gap-6 lg:gap-8 px-4 md:px-8 py-10">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-10 items-start lg:gap-8 px-4 md:px-8 py-10">
           {/* Logo Section */}
           <div className="lg:col-span-4 flex flex-col items-center lg:items-start space-y-4 text-center lg:text-left">
             <Link

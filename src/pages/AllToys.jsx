@@ -42,9 +42,9 @@ const AllToys = () => {
   return (
     <div className="my-16 container mx-auto px-4">
       <div className="text-center mb-12">
-        <h1 className="text-3xl md:text-4xl  font-bold text-center text-gray-700 mb-3">
+        <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-700 mb-4">
           Our All Toys
-        </h1>
+        </h2>
         <p className="text-lg text-gray-500 mt-2">
           Find the perfect toy by exploring our categories.
         </p>

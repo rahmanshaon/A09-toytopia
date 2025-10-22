@@ -5,8 +5,10 @@ import LoadingSpinner from "../components/LoadingSpinner";
 import useAuth from "../hooks/useAuth";
 import { toast } from "react-toastify";
 import TryNowModal from "../components/TryNowModal";
+import useTitle from "../hooks/useTitle";
 
 const ToyDetails = () => {
+  useTitle("Toy Details");
   const { id } = useParams();
   const { user } = useAuth();
   const { toys, loading, error } = useToys();

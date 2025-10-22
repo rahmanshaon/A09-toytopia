@@ -1,6 +1,8 @@
 import React from "react";
+import useTitle from "../hooks/useTitle";
 
 const PrivacyPolicy = () => {
+  useTitle("Privacy Policy");
   return (
     <div className="container mx-auto px-4 py-16">
       <div className="space-y-3">

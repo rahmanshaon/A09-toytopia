@@ -3,8 +3,10 @@ import { FaEye, FaEyeSlash, FaGoogle } from "react-icons/fa";
 import { Link, useLocation, useNavigate } from "react-router";
 import useAuth from "../hooks/useAuth";
 import { toast } from "react-toastify";
+import useTitle from "../hooks/useTitle";
 
 const Login = () => {
+  useTitle("Login");
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
   const { signIn, googleSignIn } = useAuth();
@@ -32,19 +34,16 @@ const Login = () => {
   const handleGoogleSignIn = () => {
     googleSignIn()
       .then((result) => {
-        console.log("Google Sign-In successful!", result.user);
         toast.success(`Welcome, ${result.user.displayName}!`);
         navigate(from, { replace: true });
       })
       .catch((error) => {
-        console.error("Google Sign-In Error:", error.code);
         toast.error("Could not sign in with Google. Please try again.");
       });
   };
 
   return (
     <div>
-      <title>ToyTopia - Login</title>
       <h1 className="text-3xl text-center font-semibold my-5">
         Login your account
       </h1>

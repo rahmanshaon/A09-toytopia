@@ -3,8 +3,10 @@ import { FaEye, FaEyeSlash, FaGoogle } from "react-icons/fa";
 import { Link, useLocation, useNavigate } from "react-router";
 import useAuth from "../hooks/useAuth";
 import { toast } from "react-toastify";
+import useTitle from "../hooks/useTitle";
 
 const Register = () => {
+  useTitle("Register");
   const [showPassword, setShowPassword] = useState(false);
   const { createUser, updateUserProfile, googleSignIn } = useAuth();
 
@@ -19,8 +21,6 @@ const Register = () => {
     const photoURL = form.photoURL.value;
     const email = form.email.value;
     const password = form.password.value;
-
-    console.log("Registering with:", { name, photoURL, email, password });
 
     // --- Password Validation ---
     if (password.length < 6) {
@@ -48,19 +48,16 @@ const Register = () => {
   const handleGoogleSignIn = () => {
     googleSignIn()
       .then((result) => {
-        console.log("Google Sign-Up successful!", result.user);
         toast.success(`Welcome, ${result.user.displayName}! Account created.`);
         navigate(from, { replace: true });
       })
       .catch((error) => {
-        console.error("Google Sign-In Error:", error.code);
         toast.error("Could not sign up with Google. Please try again.");
       });
   };
 
   return (
     <div className="my-16 container mx-auto">
-      <title>ToyTopia - Register</title>
       <h1 className="text-3xl text-center font-semibold my-5">
         Register your account
       </h1>

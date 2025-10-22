@@ -1,10 +1,11 @@
 import React from "react";
 import { toast } from "react-toastify";
 import useAuth from "../hooks/useAuth";
+import useTitle from "../hooks/useTitle";
 
 const MyProfile = () => {
-  const { user, updateUser} = useAuth();
-  console.log("MyProfile: Current user data:", user);
+  useTitle("My Profile");
+  const { user, updateUser } = useAuth();
 
   const handleUpdateProfile = (event) => {
     event.preventDefault();
@@ -12,21 +13,19 @@ const MyProfile = () => {
     const name = form.name.value;
     const photoURL = form.photoURL.value;
 
-    console.log("Updating profile with:", { name, photoURL });
-
     updateUser(name, photoURL)
       .then(() => {
-        console.log("Profile update successful on Firebase!");
         toast.success("Profile updated successfully!");
       })
       .catch((error) => {
-        console.error("Profile update error:", error);
         toast.error(error.message);
       });
   };
   return (
     <div className="my-16 container mx-auto p-4 md:p-8">
-      <h1 className="text-3xl md:text-4xl  font-bold text-center text-gray-700 mb-10">My Profile</h1>
+      <h1 className="text-3xl md:text-4xl  font-bold text-center text-gray-700 mb-10">
+        My Profile
+      </h1>
       <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
         {/* User Information */}
         <div

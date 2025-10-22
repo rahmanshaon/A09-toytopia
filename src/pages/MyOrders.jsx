@@ -1,6 +1,7 @@
 import React from "react";
 import useAuth from "../hooks/useAuth";
 import { FaBoxOpen } from "react-icons/fa";
+import useTitle from "../hooks/useTitle";
 
 const mockOrders = [
   {
@@ -30,6 +31,7 @@ const mockOrders = [
 ];
 
 const MyOrders = () => {
+  useTitle("My Order");
   const { user } = useAuth();
 
   return (

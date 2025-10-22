@@ -60,7 +60,7 @@ const Navbar = () => {
               {/* Desktop: Avatar + Logout button */}
               <div className="hidden md:flex items-center gap-4">
                 <div
-                  className="w-16 h-16 rounded-full overflow-hidden"
+                  className="w-16 h-16 rounded-full ring ring-orange-500 ring-offset-base-100 ring-offset-2 overflow-hidden"
                   title={user.displayName}
                 >
                   <img

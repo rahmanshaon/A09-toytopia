@@ -2,8 +2,10 @@ import React, { useEffect, useState } from "react";
 import useToys from "../hooks/useToys";
 import LoadingSpinner from "../components/LoadingSpinner";
 import ToyCard from "../components/ToyCard";
+import useTitle from "../hooks/useTitle";
 
 const AllToys = () => {
+  useTitle("All Toys");
   const { toys, loading, error } = useToys();
   const [activeCategory, setActiveCategory] = useState("Show All");
   const [filteredToys, setFilteredToys] = useState([]);
@@ -40,7 +42,9 @@ const AllToys = () => {
   return (
     <div className="my-16 container mx-auto px-4">
       <div className="text-center mb-12">
-        <h1 className="text-3xl md:text-4xl  font-bold text-center text-gray-700 mb-3">Our All Toys</h1>
+        <h1 className="text-3xl md:text-4xl  font-bold text-center text-gray-700 mb-3">
+          Our All Toys
+        </h1>
         <p className="text-lg text-gray-500 mt-2">
           Find the perfect toy by exploring our categories.
         </p>

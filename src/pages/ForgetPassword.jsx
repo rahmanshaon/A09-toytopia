@@ -2,8 +2,11 @@ import React, { useEffect, useState } from "react";
 import useAuth from "../hooks/useAuth";
 import { toast } from "react-toastify";
 import { useLocation } from "react-router";
+import useTitle from "../hooks/useTitle";
 
 const ForgetPassword = () => {
+  useTitle("Reset Password");
+
   const { resetPassword } = useAuth();
 
   const location = useLocation();

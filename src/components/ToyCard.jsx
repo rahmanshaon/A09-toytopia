@@ -23,7 +23,7 @@ const ToyCard = ({ toy }) => {
         </div>
         <div className="card-actions">
           <Link to={`/toy/${toyId}`} className="btn btn-gradient w-full">
-            View Details
+            View More Details
           </Link>
         </div>
       </div>

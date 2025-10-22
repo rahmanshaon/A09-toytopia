@@ -1,11 +1,16 @@
-import React from "react";
+import React, { useState } from "react";
 import { useLoaderData, useParams } from "react-router";
 import useToys from "../hooks/useToys";
 import LoadingSpinner from "../components/LoadingSpinner";
+import useAuth from "../hooks/useAuth";
+import { toast } from "react-toastify";
+import TryNowModal from "../components/TryNowModal";
 
 const ToyDetails = () => {
   const { id } = useParams();
+  const { user } = useAuth();
   const { toys, loading, error } = useToys();
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   if (loading) {
     return <LoadingSpinner />;
@@ -33,6 +38,11 @@ const ToyDetails = () => {
     availableQuantity,
     description,
   } = toy;
+
+  const handleTryNowSubmit = (event) => {
+    toast.success(`Your trial request for "${toyName}" has been submitted!`);
+    setIsModalOpen(false);
+  };
 
   return (
     <div className="p-6">
@@ -63,10 +73,23 @@ const ToyDetails = () => {
             </p>
           </div>
           <div className="card-actions justify-end mt-6">
-            <button className="btn btn-gradient text-white">Try Now</button>
+            <button
+              onClick={() => setIsModalOpen(true)}
+              className="btn btn-gradient"
+            >
+              Try Now
+            </button>
           </div>
         </div>
       </div>
+
+      <TryNowModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onSubmit={handleTryNowSubmit}
+        toyName={toyName}
+        user={user}
+      />
     </div>
   );
 };

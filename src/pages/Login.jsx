@@ -53,12 +53,12 @@ const Login = () => {
   };
 
   return (
-    <div>
-      <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-700 mt-16 mb-10">
+    <div className="container mx-auto p-5">
+      <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-700 my-16 mb-10">
         Login your account
       </h2>
 
-      <div className="hero my-16 container mx-auto">
+      <div className="hero ">
         <div className="card shrink-0 w-full max-w-sm shadow-lg bg-base-100">
           <form onSubmit={handleLogin} className="card-body">
             <div className="form-control">

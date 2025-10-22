@@ -44,7 +44,7 @@ const ForgetPassword = () => {
   };
 
   return (
-    <div>
+    <div className="container mx-auto p-5">
       <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-700 my-10">
         Reset Your Password
       </h2>

@@ -4,6 +4,7 @@ import Banner from "./Banner/Banner";
 import Features from "./Features";
 import Newsletter from "./Newsletter";
 import useTitle from "../../hooks/useTitle";
+import Gallery from "./Gallery";
 
 const Home = () => {
   useTitle("Home");
@@ -12,6 +13,7 @@ const Home = () => {
       <Banner />
       <Features />
       <PopularToys />
+      <Gallery />
       <Newsletter />
     </div>
   );

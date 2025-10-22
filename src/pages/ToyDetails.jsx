@@ -53,36 +53,47 @@ const ToyDetails = () => {
 
   return (
     <div className="my-16 container mx-auto p-6">
-      <div className="card lg:card-side bg-base-100 shadow-xl">
-        <figure className="lg:w-1/2">
+      <div className="card lg:card-side bg-base-100 shadow-xl overflow-hidden">
+        {/* Image Section */}
+        <figure className="lg:w-1/2 relative group">
           <img
             src={pictureURL}
             alt={toyName}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-300"
           />
+          {/* Overlay Gradient */}
+          <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent"></div>
         </figure>
-        <div className="card-body lg:w-1/2">
-          <h2 className="card-title text-4xl font-bold">{toyName}</h2>
-          <p className="text-lg mt-4">{description}</p>
+
+        {/* Content Section */}
+        <div className="card-body lg:w-1/2 p-8 space-y-5">
+          <div>
+            <h2 className="card-title text-2xl md:text-4xl font-bold text-center text-gray-700">
+              {toyName}
+            </h2>
+            <p className="md:text-lg mt-4 text-gray-600 leading-relaxed">
+              {description}
+            </p>
+          </div>
           <div className="mt-4 space-y-2 text-gray-700">
-            <p>
+            <p className="md:text-lg">
               <strong>Seller:</strong> {sellerName} ({sellerEmail})
             </p>
-            <p>
+            <p className="md:text-lg">
               <strong>Price:</strong>{" "}
-              <span className="text-primary font-semibold">${price}</span>
+              <span className="text-orange-500 font-semibold">${price}</span>
             </p>
-            <p>
+            <p className="md:text-lg">
               <strong>Rating:</strong> {rating} / 5
             </p>
-            <p>
+            <p className="md:text-lg">
               <strong>Available Quantity:</strong> {availableQuantity}
             </p>
           </div>
           <div className="card-actions justify-end mt-6">
             <button
               onClick={() => setIsModalOpen(true)}
-              className="btn btn-gradient"
+              className="btn btn-gradient w-full text-lg"
             >
               Try Now
             </button>

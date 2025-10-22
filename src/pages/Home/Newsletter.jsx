@@ -27,7 +27,7 @@ const Newsletter = () => {
 
           <form onSubmit={handleSubscribe}>
             <div className="form-control">
-              <div className="join min-w-2xl mx-auto">
+              <div className="join md:min-w-xl lg:min-w-2xl mx-auto">
                 <input
                   type="email"
                   name="email"

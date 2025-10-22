@@ -78,7 +78,7 @@ const Register = () => {
   };
 
   return (
-    <div className="my-16 container mx-auto">
+    <div className="my-16 container mx-auto p-5">
       <h1 className="text-3xl md:text-4xl font-bold text-center text-gray-700 mb-10">
         Register your account
       </h1>

@@ -24,7 +24,7 @@ const PopularToys = () => {
   }
 
   return (
-    <div className="container mx-auto my-16">
+    <div className="container mx-auto mt-36">
       <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-700 mb-10">
         Our Popular Toys
       </h2>
@@ -34,7 +34,7 @@ const PopularToys = () => {
         ))}
       </div>
 
-      <div className="flex justify-center items-center mt-12 mb-20">
+      <div className="flex justify-center items-center mt-12 mb-36">
         <Link to="/all-toys" className="btn btn-gradient px-20 py-5 text-lg">
           View All Toys
         </Link>

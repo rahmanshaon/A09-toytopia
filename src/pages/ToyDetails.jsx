@@ -45,7 +45,7 @@ const ToyDetails = () => {
   };
 
   return (
-    <div className="p-6">
+    <div className="my-16 container mx-auto p-6">
       <div className="card lg:card-side bg-base-100 shadow-xl">
         <figure className="lg:w-1/2">
           <img

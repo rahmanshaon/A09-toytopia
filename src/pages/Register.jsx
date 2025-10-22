@@ -59,7 +59,7 @@ const Register = () => {
   };
 
   return (
-    <div>
+    <div className="my-16 container mx-auto">
       <title>ToyTopia - Register</title>
       <h1 className="text-3xl text-center font-semibold my-5">
         Register your account

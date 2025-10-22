@@ -49,7 +49,7 @@ const Login = () => {
         Login your account
       </h1>
 
-      <div className="hero">
+      <div className="hero my-16 container mx-auto">
         <div className="card shrink-0 w-full max-w-sm shadow-lg bg-base-100">
           <form onSubmit={handleLogin} className="card-body">
             <div className="form-control">

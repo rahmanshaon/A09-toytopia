@@ -4,14 +4,15 @@ import { NavLink } from "react-router";
 const NavLinkLists = ({ variant = "gradient" }) => {
   // Gradient active link
   const gradientActiveStyle = {
-    background: "linear-gradient(125deg, #632EE3 5.68%, #9F62F2 88.38%)",
-    WebkitBackgroundClip: "text",
-    WebkitTextFillColor: "transparent",
-    borderImage: "linear-gradient(125deg, #632EE3 5.68%, #9F62F2 88.38%) 1",
-    borderBottom: "2px solid",
-    paddingBottom: "4px",
-    fontWeight: 600,
-  };
+  background: "linear-gradient(125deg, #FF6A00 0%, #FF8C00 40%, #FFA500 100%)",
+  WebkitBackgroundClip: "text",
+  WebkitTextFillColor: "transparent",
+  borderImage: "linear-gradient(125deg, #FF6A00 0%, #FF8C00 40%, #FFA500 100%) 1",
+  borderBottom: "2px solid",
+  paddingBottom: "4px",
+  fontWeight: 600,
+};
+
 
   // White active link
   const whiteActiveStyle = {

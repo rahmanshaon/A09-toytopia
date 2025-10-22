@@ -1,11 +1,13 @@
 import React from "react";
 import PopularToys from "./PopularToys";
 import Banner from "./Banner";
+import Features from "./Features";
 
 const Home = () => {
   return (
     <div>
       <Banner />
+      <Features />
       <PopularToys />
     </div>
   );

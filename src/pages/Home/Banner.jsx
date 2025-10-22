@@ -11,7 +11,7 @@ const Banner = () => {
   const bgImage3 = "https://images5.alphacoders.com/103/thumb-1920-1032170.jpg";
 
   return (
-    <div className="my-8">
+    <div className="mb-5">
       <Swiper
         spaceBetween={30}
         centeredSlides={true}
@@ -24,7 +24,7 @@ const Banner = () => {
         }}
         navigation={true}
         modules={[Autoplay, Pagination, Navigation]}
-        className="mySwiper rounded-2xl shadow-2xl"
+        className="mySwiper shadow-2xl"
       >
         {/* Slide 1 */}
         <SwiperSlide>

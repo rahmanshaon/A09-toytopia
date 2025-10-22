@@ -25,7 +25,7 @@ const MyProfile = () => {
       });
   };
   return (
-    <div className="p-4 md:p-8">
+    <div className="my-16 container mx-auto p-4 md:p-8">
       <h1 className="text-3xl font-semibold text-center mb-10">My Profile</h1>
       <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
         {/* User Information */}

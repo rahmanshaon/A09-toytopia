@@ -24,7 +24,7 @@ const AllToys = () => {
   }, [toys, activeCategory]);
 
   if (loading) {
-    return <LoadingSpinner />;
+    return <LoadingSpinner message="Loading all toys..." />;
   }
 
   if (error) {

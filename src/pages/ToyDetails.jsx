@@ -6,6 +6,7 @@ import useAuth from "../hooks/useAuth";
 import { toast } from "react-toastify";
 import TryNowModal from "../components/TryNowModal";
 import useTitle from "../hooks/useTitle";
+import ToyErrorPage from "./ToyErrorPage";
 
 const ToyDetails = () => {
   useTitle("Toy Details");
@@ -15,20 +16,24 @@ const ToyDetails = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   if (loading) {
-    return <LoadingSpinner />;
+    return <LoadingSpinner message="Loading toy details..." />;
   }
 
   if (error) {
-    return (
-      <div className="flex justify-center items-center h-[60vh]">
-        <p className="text-lg text-red-500">
-          Failed to load toy details: {error.message}
-        </p>
-      </div>
-    );
+    return <ToyErrorPage />;
+  }
+
+  const numericId = Number(id);
+
+  if (isNaN(numericId)) {
+    return <ToyErrorPage />;
   }
 
   const toy = toys.find((t) => String(t.toyId) === String(id));
+
+  if (!toy) {
+    return <ToyErrorPage />;
+  }
 
   const {
     pictureURL,

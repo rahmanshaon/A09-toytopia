@@ -1,19 +1,56 @@
-import React from "react";
-import { useRouteError } from "react-router";
+import React, { useEffect, useState } from "react";
+import { Link, useRouteError } from "react-router";
+import LoadingSpinner from "../components/LoadingSpinner";
 
 const ErrorPage = () => {
   const error = useRouteError();
   const message = error?.statusText || error?.message;
   const status = error?.status;
 
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 500);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <div className="flex flex-col min-h-screen">
-      <div className="flex-1 flex flex-col items-center justify-center text-center px-4">
-        <h1 className="text-7xl font-extrabold text-gray-800 mb-4">{status}</h1>
-        <p className="text-2xl font-semibold text-red-600 mb-2">{message}</p>
-        <p className="text-gray-500 mt-2">
-          Something went wrong. Please try again later.
-        </p>
+      <div className="py-20">
+        {loading ? (
+          <LoadingSpinner />
+        ) : status === 404 ? (
+          <div className="flex flex-col items-center text-center px-8">
+            <img src="https://i.ibb.co.com/zHQtqY0Y/details-error.png" alt="" className="w-full max-w-md mb-8" />
+
+            <h1 className="text-4xl md:text-5xl font-semibold text-gray-800">
+              Oops, page not found!
+            </h1>
+
+            <p className="text-gray-500 mt-4 text-lg">
+              The page you are looking for is not available.
+            </p>
+
+            <Link
+              to="/"
+              className="btn btn-gradient mt-8 px-10 text-white text-lg border-none"
+            >
+              Go Back!
+            </Link>
+          </div>
+        ) : (
+          <div className="flex flex-col items-center text-center px-4">
+            <h1 className="text-7xl font-extrabold text-gray-800 mb-4">
+              {status || "Error"}
+            </h1>
+            <p className="text-2xl font-semibold text-red-600 mb-2">
+              {message}
+            </p>
+            <p className="text-gray-500 mt-2">
+              Something went wrong. Please try again later.
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );

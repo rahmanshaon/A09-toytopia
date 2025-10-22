@@ -9,6 +9,7 @@ import ToyDetails from "../pages/ToyDetails";
 import MyProfile from "../pages/MyProfile";
 import ForgetPassword from "../pages/ForgetPassword";
 import PublicRoute from "./PublicRoute";
+import AllToys from "../pages/AllToys";
 
 const router = createBrowserRouter([
   {
@@ -19,6 +20,10 @@ const router = createBrowserRouter([
       {
         path: "/",
         element: <Home />,
+      },
+      {
+        path: "/all-toys",
+        element: <AllToys />,
       },
       {
         path: "/login",

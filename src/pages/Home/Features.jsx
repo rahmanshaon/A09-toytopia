@@ -40,8 +40,8 @@ const Features = () => {
             data-aos-delay={index * 100}
             className="flex flex-col items-center text-center p-4"
           >
-            <div className="text-5xl text-gray-800 mb-4">{feature.icon}</div>
-            <h3 className="text-lg font-bold tracking-wider">
+            <div className="text-5xl text-gray-700 mb-4">{feature.icon}</div>
+            <h3 className="text-lg text-gray-700  font-bold tracking-wider">
               {feature.title}
             </h3>
             <p className="text-gray-500 mt-1">{feature.subtitle}</p>

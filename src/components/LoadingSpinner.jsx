@@ -3,7 +3,7 @@ import React from "react";
 const LoadingSpinner = () => {
   return (
     <div className="flex justify-center items-center h-screen">
-      <span className="loading loading-spinner loading-lg text-primary"></span>
+      <span className="loading loading-spinner loading-lg text-orange-500"></span>
     </div>
   );
 };

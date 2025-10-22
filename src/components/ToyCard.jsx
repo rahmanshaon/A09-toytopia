@@ -17,7 +17,7 @@ const ToyCard = ({ toy }) => {
             Price: <span className="text-gradient">${price}</span>
           </p>
           <div className="flex items-center gap-1">
-            <FaStar className="text-yellow-400" />
+            <FaStar className="text-orange-400" />
             <span className="text-lg">{rating}</span>
           </div>
         </div>

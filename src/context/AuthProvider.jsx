@@ -28,7 +28,11 @@ const AuthProvider = ({ children }) => {
   const createUserWithProfile = async (email, password, name, photoURL) => {
     setLoading(true);
     try {
-      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      const userCredential = await createUserWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
       const createdUser = userCredential.user;
 
       await updateProfile(createdUser, {
@@ -39,9 +43,23 @@ const AuthProvider = ({ children }) => {
       setUser({ ...auth.currentUser });
 
       return auth.currentUser;
-
     } catch (error) {
       toast.error("Error during registration:", error);
+      throw error;
+    }
+  };
+
+  // Function to update user info
+  const updateUser = async (name, photoURL) => {
+    try {
+      await updateProfile(auth.currentUser, {
+        displayName: name,
+        photoURL: photoURL,
+      });
+
+      setUser({ ...auth.currentUser });
+    } catch (error) {
+      toast.error(error.message);
       throw error;
     }
   };
@@ -87,6 +105,7 @@ const AuthProvider = ({ children }) => {
     loading,
     setLoading,
     createUser: createUserWithProfile,
+    updateUser: updateUser,
     signIn,
     logOut,
     googleSignIn,

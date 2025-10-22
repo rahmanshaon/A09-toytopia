@@ -3,7 +3,7 @@ import { toast } from "react-toastify";
 import useAuth from "../hooks/useAuth";
 
 const MyProfile = () => {
-  const { user, updateUserProfile } = useAuth();
+  const { user, updateUser} = useAuth();
   console.log("MyProfile: Current user data:", user);
 
   const handleUpdateProfile = (event) => {
@@ -14,7 +14,7 @@ const MyProfile = () => {
 
     console.log("Updating profile with:", { name, photoURL });
 
-    updateUserProfile(name, photoURL)
+    updateUser(name, photoURL)
       .then(() => {
         console.log("Profile update successful on Firebase!");
         toast.success("Profile updated successfully!");

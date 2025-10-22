@@ -105,7 +105,7 @@ const Login = () => {
               <Link
                 to="/register"
                 state={location.state}
-                className="link link-primary"
+                className="link text-orange-500"
               >
                 Create an account
               </Link>

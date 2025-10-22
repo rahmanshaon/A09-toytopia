@@ -54,7 +54,7 @@ const Navbar = () => {
         {/* Right Side: User Login/Logout State */}
         <div className="navbar-end flex items-center gap-4">
           {loading ? (
-            <span className="loading loading-bars loading-sm"></span>
+            <span className="loading loading-bars loading-sm text-orange-500"></span>
           ) : user ? (
             <>
               {/* Desktop: Avatar + Logout button */}

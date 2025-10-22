@@ -35,17 +35,10 @@ const Register = () => {
     }
 
     // --- Create User with Firebase ---
-    createUser(email, password)
-      .then((result) => {
-        // Update profile with name and photoURL
-        updateUserProfile(name, photoURL)
-          .then(() => {
-            toast.success("Account created successfully!");
-            navigate(from, { replace: true });
-          })
-          .catch((error) => {
-            toast.error(error.message);
-          });
+    createUser(email, password, name, photoURL)
+      .then((updatedUser) => {
+        toast.success(`Welcome, ${updatedUser.displayName}! Account created.`);
+        navigate(from, { replace: true });
       })
       .catch((error) => {
         toast.error(error.message);

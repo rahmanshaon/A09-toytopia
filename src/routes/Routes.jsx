@@ -8,6 +8,7 @@ import PrivateRoute from "./PrivateRoute";
 import ToyDetails from "../pages/ToyDetails";
 import MyProfile from "../pages/MyProfile";
 import ForgetPassword from "../pages/ForgetPassword";
+import PublicRoute from "./PublicRoute";
 
 const router = createBrowserRouter([
   {
@@ -21,7 +22,11 @@ const router = createBrowserRouter([
       },
       {
         path: "/login",
-        element: <Login />,
+        element: (
+          <PublicRoute>
+            <Login />
+          </PublicRoute>
+        ),
       },
       {
         path: "/forget-password",
@@ -29,7 +34,11 @@ const router = createBrowserRouter([
       },
       {
         path: "/register",
-        element: <Register />,
+        element: (
+          <PublicRoute>
+            <Register />
+          </PublicRoute>
+        ),
       },
       {
         path: "/toy/:id",

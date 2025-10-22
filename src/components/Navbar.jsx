@@ -51,7 +51,7 @@ const Navbar = () => {
         {/* Right Side: User Login/Logout State */}
         <div className="navbar-end">
           {loading ? (
-            <span className="loading loading-spinner loading-sm"></span>
+            <span className="loading loading-bars loading-sm"></span>
           ) : user ? (
             // User info and a logout button
             <div className="dropdown dropdown-end">

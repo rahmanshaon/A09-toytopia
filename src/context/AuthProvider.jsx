@@ -12,6 +12,7 @@ import {
   updateProfile,
 } from "firebase/auth";
 import app from "../firebase/firebase.config";
+import { toast } from "react-toastify";
 
 // Initialize Firebase Authentication and get a reference to the service
 const auth = getAuth(app);
@@ -24,17 +25,25 @@ const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   // Function to create a user
-  const createUser = (email, password) => {
+  const createUserWithProfile = async (email, password, name, photoURL) => {
     setLoading(true);
-    return createUserWithEmailAndPassword(auth, email, password);
-  };
+    try {
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      const createdUser = userCredential.user;
 
-  // Function to update a user's profile (name and photo)
-  const updateUserProfile = (name, photoURL) => {
-    return updateProfile(auth.currentUser, {
-      displayName: name,
-      photoURL: photoURL,
-    });
+      await updateProfile(createdUser, {
+        displayName: name,
+        photoURL: photoURL,
+      });
+
+      setUser({ ...auth.currentUser });
+
+      return auth.currentUser;
+
+    } catch (error) {
+      toast.error("Error during registration:", error);
+      throw error;
+    }
   };
 
   const googleSignIn = () => {
@@ -64,7 +73,6 @@ const AuthProvider = ({ children }) => {
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
-      console.log("Auth state changed. Current user:", currentUser);
       setLoading(false);
     });
 
@@ -78,8 +86,7 @@ const AuthProvider = ({ children }) => {
     user,
     loading,
     setLoading,
-    createUser,
-    updateUserProfile,
+    createUser: createUserWithProfile,
     signIn,
     logOut,
     googleSignIn,

@@ -6,17 +6,17 @@ const TermsAndConditions = () => {
   return (
     <div className="container mx-auto px-4 py-16">
       <div className="space-y-3">
-        <h1>Terms and Conditions for ToyTopia</h1>
+        <h1>Terms and Conditions for ToyNest</h1>
         <p>
           <strong>Last Updated: October 23, 2025</strong>
         </p>
 
         <h2>1. Introduction</h2>
         <p>
-          Welcome to ToyTopia! These terms and conditions outline the rules and
-          regulations for the use of ToyTopia's Website. By accessing this
+          Welcome to ToyNest! These terms and conditions outline the rules and
+          regulations for the use of ToyNest's Website. By accessing this
           website, we assume you accept these terms and conditions. Do not
-          continue to use ToyTopia if you do not agree to all of the terms and
+          continue to use ToyNest if you do not agree to all of the terms and
           conditions stated on this page.
         </p>
 
@@ -43,7 +43,7 @@ const TermsAndConditions = () => {
         <h2>4. Intellectual Property</h2>
         <p>
           The Service and its original content, features, and functionality are
-          and will remain the exclusive property of ToyTopia and its licensors.
+          and will remain the exclusive property of ToyNest and its licensors.
           The Service is protected by copyright, trademark, and other laws of
           both the local and foreign countries.
         </p>
@@ -59,7 +59,7 @@ const TermsAndConditions = () => {
         <h2>6. Contact Us</h2>
         <p>
           If you have any questions about these Terms, please contact us at
-          support@toytopia.com.
+          support@toynest.com.
         </p>
       </div>
     </div>

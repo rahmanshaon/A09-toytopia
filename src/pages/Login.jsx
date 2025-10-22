@@ -110,7 +110,7 @@ const Login = () => {
               </button>
             </div>
             <p className="text-center mt-4">
-              New to ToyTopia?{" "}
+              New to ToyNest?{" "}
               <Link
                 to="/register"
                 state={location.state}

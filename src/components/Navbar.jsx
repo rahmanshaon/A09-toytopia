@@ -39,7 +39,7 @@ const Navbar = () => {
           <Link to="/" className="flex items-center gap-2 text-xl font-bold">
             <img src={logo} alt="Logo" className="w-14 md:w-20" />
             <span className="text-gradient text-2xl md:text-3xl font-black">
-              ToyTopia
+              ToyNest
             </span>
           </Link>
         </div>

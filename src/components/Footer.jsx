@@ -27,7 +27,7 @@ const Footer = () => {
             >
               <img src={logo} alt="Logo" className="w-16 md:w-24" />
               <span className="text-white text-2xl md:text-4xl font-black">
-                ToyTopia
+                ToyNest
               </span>
             </Link>
           </div>
@@ -114,7 +114,7 @@ const Footer = () => {
         <div className="text-center">
           <p className="text-sm">
             Copyright &copy; {new Date().getFullYear()} - All right reserved by
-            ToyTopia Ltd
+            ToyNest Ltd.
           </p>
         </div>
       </div>

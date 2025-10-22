@@ -1,29 +1,36 @@
 import React from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination, Navigation } from "swiper/modules";
+import { Autoplay, Pagination, Navigation, EffectFade } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
+import "swiper/css/effect-fade";
+
+import "./Banner.css";
 
 const Banner = () => {
-  const bgImage = "https://wallpapercave.com/wp/wp1883623.jpg";
-  const bgImage2 = "https://wallpapercat.com/w/full/1/9/8/2136041-3840x2160-desktop-4k-hot-wheels-background.jpg";
-  const bgImage3 = "https://images5.alphacoders.com/103/thumb-1920-1032170.jpg";
+  const bgImage = "https://i.ibb.co.com/27BdDb3s/slider1.jpg";
+  const bgImage2 = "https://i.ibb.co.com/bjfDnMNm/slider2.jpg";
+  const bgImage3 = "https://i.ibb.co.com/Kc2ny6Wn/slide3.jpg";
 
   return (
     <div className="mb-5">
       <Swiper
+        effect={"fade"}
+        fadeEffect={{
+          crossFade: true,
+        }}
         spaceBetween={30}
         centeredSlides={true}
         autoplay={{
-          delay: 3000,
+          delay: 4000,
           disableOnInteraction: false,
         }}
         pagination={{
           clickable: true,
         }}
         navigation={true}
-        modules={[Autoplay, Pagination, Navigation]}
+        modules={[Autoplay, Pagination, Navigation, EffectFade]}
         className="mySwiper shadow-2xl"
       >
         {/* Slide 1 */}
@@ -39,7 +46,10 @@ const Banner = () => {
             <div className="hero-overlay bg-black/80"></div>
             <div className="hero-content text-center">
               <div>
-                <h1 className="text-3xl font-semibold text-white lg:text-4xl">Build Your Imagination with <span className="text-blue-400">Lego</span></h1>
+                <h1 className="text-3xl font-bold text-white lg:text-5xl">
+                  Build Your Imagination with{" "}
+                  <span className="text-blue-400">Lego</span>
+                </h1>
               </div>
             </div>
           </div>
@@ -58,7 +68,10 @@ const Banner = () => {
             <div className="hero-overlay bg-black/80"></div>
             <div className="hero-content text-center">
               <div>
-                <h1 className="text-3xl font-semibold text-white lg:text-4xl">Race to Victory with <span className="text-orange-400">Hot Wheels</span></h1>
+                <h1 className="text-3xl font-bold text-white lg:text-5xl">
+                  Race to Victory with{" "}
+                  <span className="text-orange-400">Hot Wheels</span>
+                </h1>
               </div>
             </div>
           </div>
@@ -77,7 +90,9 @@ const Banner = () => {
             <div className="hero-overlay bg-black/80"></div>
             <div className="hero-content text-center">
               <div>
-                <h1 className="text-3xl font-semibold text-white lg:text-4xl">Dream Big with <span className="text-pink-400">Barbie</span></h1>
+                <h1 className="text-3xl font-bold text-white lg:text-5xl">
+                  Dream Big with <span className="text-pink-400">Barbie</span>
+                </h1>
               </div>
             </div>
           </div>

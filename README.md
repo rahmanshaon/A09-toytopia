@@ -6,10 +6,6 @@ ToyNest is a vibrant and playful online marketplace designed for families to dis
 
 ---
 
-![ToyNest Screenshot](https://i.ibb.co.com/FkQM0cSK/toynest.png)
-
----
-
 ## Main Features
 
 - **Firebase Authentication** - Email/Password and Google Sign-In
